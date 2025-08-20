@@ -1,40 +1,163 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
 
-		<title>reveal.js</title>
+    <title>Q3 2024 Earnings Report</title>
 
-		<link rel="stylesheet" href="dist/reset.css">
-		<link rel="stylesheet" href="dist/reveal.css">
-		<link rel="stylesheet" href="dist/theme/black.css">
+    <link rel="stylesheet" href="dist/reset.css" />
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/serif.css" id="theme" />
+    <link
+      rel="stylesheet"
+      href="plugin/highlight/monokai.css"
+      id="highlight-theme"
+    />
+  </head>
 
-		<!-- Theme used for syntax highlighted code -->
-		<link rel="stylesheet" href="plugin/highlight/monokai.css">
-	</head>
-	<body>
-		<div class="reveal">
-			<div class="slides">
-				<section>Slide 1</section>
-				<section>Slide 2</section>
-			</div>
-		</div>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <h1>Quarterly Earnings Report</h1>
+          <h3>Financial Institution</h3>
+          <p>
+            <small>Presented by: Your Name<br />23f3003580@ds.study.iitm.ac.in</small>
+          </p>
+          <aside class="notes">
+            Welcome everyone to the Q3 2024 earnings report. I'm excited to share
+            our progress and financial highlights from this past quarter.
+          </aside>
+        </section>
 
-		<script src="dist/reveal.js"></script>
-		<script src="plugin/notes/notes.js"></script>
-		<script src="plugin/markdown/markdown.js"></script>
-		<script src="plugin/highlight/highlight.js"></script>
-		<script>
-			// More info about initialization & config:
-			// - https://revealjs.com/initialization/
-			// - https://revealjs.com/config/
-			Reveal.initialize({
-				hash: true,
+        <section data-markdown>
+          <textarea data-template>
+            ## Q3 Performance Summary
 
-				// Learn about plugins: https://revealjs.com/plugins/
-				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-			});
-		</script>
-	</body>
+            - Strong revenue growth in all key sectors 📈
+            - Significant increase in digital adoption among clients
+            - Successful launch of new investment products
+            - Maintained strong capital reserves despite market volatility
+            - Focused on long-term sustainable growth
+
+            ---
+
+            ## Key Metrics
+
+            | Metric             | Q3 2023 | Q3 2024 | Change (YoY) |
+            |--------------------|:-------:|:-------:|:------------:|
+            | Total Revenue      | $5.2B   | $6.1B   | +17.3%       |
+            | Net Income         | $1.8B   | $2.1B   | +16.7%       |
+            | EPS                | $1.25   | $1.45   | +16.0%       |
+          </textarea>
+        </section>
+
+        <section>
+          <h2>Revenue Growth by Division</h2>
+          <p>Analyzing the drivers of our strong performance:</p>
+          <ul>
+            <li class="fragment">Wealth Management:
+              <span class="fragment fade-right">
+                Client assets under management grew by 12%.
+              </span>
+            </li>
+            <li class="fragment">Corporate Banking:
+              <span class="fragment fade-up">
+                Increased loan originations and advisory fees.
+              </span>
+            </li>
+            <li class="fragment">Retail Banking:
+              <span class="fragment grow">
+                Strong deposit growth and digital product adoption.
+              </span>
+            </li>
+          </ul>
+          <aside class="notes">
+            Each of our core divisions contributed to our success. We'll now break
+            down the specific achievements within each area, starting with Wealth
+            Management, then Corporate Banking, and finally Retail Banking.
+          </aside>
+        </section>
+
+        <section>
+          <h2>Financial Projections Model</h2>
+          <p>A simple Python snippet to illustrate our forecasting logic:</p>
+          <pre><code class="python" data-line-numbers="2-3,7-8">
+import pandas as pd
+import numpy as np
+
+# Load historical data
+data = pd.read_csv('historical_revenue.csv')
+
+# Simple linear regression for projection
+X = np.arange(len(data)).reshape(-1, 1)
+y = data['revenue'].values
+m, c = np.linalg.lstsq(X, y, rcond=None)[0]
+
+# Project next quarter's revenue
+projected_revenue = m * (len(data)) + c
+print(f'Projected revenue for next quarter: ${projected_revenue:.2f}B')
+          </code></pre>
+          <aside class="notes">
+            This slide shows a simplified view of the model we use to project
+            future revenue. We use historical data and advanced statistical methods
+            to generate these forecasts, which are critical for our strategic
+            planning.
+          </aside>
+        </section>
+
+        <section>
+          <h2>The Gordon Growth Model</h2>
+          <p>Valuing a company based on a series of future dividends:</p>
+          \[
+            V_0 = \frac{D_1}{r - g}
+          \]
+          <p class="fragment fade-in">
+            where:
+            <br />
+            $V_0$ = Present value of the stock
+            <br />
+            $D_1$ = Expected dividend per share next year
+            <br />
+            $r$ = Required rate of return for the equity investor
+            <br />
+            $g$ = Constant growth rate in perpetuity expected for the dividends
+          </p>
+          <aside class="notes">
+            This fundamental formula, also known as the dividend discount model,
+            is a key tool in financial analysis. It helps us determine the intrinsic
+            value of a stock based on its future expected dividends. This model
+            is one of many we use in our valuation processes.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/math/math.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        hash: true,
+
+        // Learn about plugins: https://revealjs.com/plugins/
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealMath.MathJax3,
+          RevealNotes,
+        ],
+      });
+    </script>
+  </body>
 </html>
